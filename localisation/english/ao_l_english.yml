@@ -1,0 +1,20 @@
+﻿l_english:
+ # ══════════════════════════════════════════════════════════
+ # Automation Overhaul — Technologies
+ # ══════════════════════════════════════════════════════════
+
+ tech_ao_workforce_efficiency_1: "Automated Workforce Enhancement I"
+ tech_ao_workforce_efficiency_1_desc: "Optimizing the control algorithms of automated workplaces yields a significant increase in productivity. Improved coordination systems reduce waste and boost the overall efficiency of automated production complexes."
+
+ tech_ao_workforce_efficiency_2: "Automated Workforce Enhancement II"
+ tech_ao_workforce_efficiency_2_desc: "Applying advanced construction templates to automation systems unlocks a qualitatively new level of optimization. Deep integration of construction and production algorithms allows automated workplaces to operate with fundamentally greater output."
+
+ tech_ao_workforce_efficiency_rep: "Automated Workforce Optimization Protocol"
+ tech_ao_workforce_efficiency_rep_desc: "Continuous fine-tuning and improvement of automated system control algorithms incrementally raises their efficiency. Each new optimization cycle unlocks previously unattainable productivity benchmarks."
+
+ # ══════════════════════════════════════════════════════════
+ # Automation Overhaul — Civics
+ # ══════════════════════════════════════════════════════════
+
+ civic_maximum_optimization: "Maximum Optimization"
+ civic_maximum_optimization_desc: "This civilization has made automation the cornerstone of its existence. Since the dawn of the space age, all key production and social processes have been placed under the control of automated systems. This ensures the highest efficiency from the very start of the game, at the cost of slightly reduced biological population growth. §Y[Cannot be changed after game start]§!"

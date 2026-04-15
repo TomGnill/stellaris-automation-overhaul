@@ -1,0 +1,123 @@
+# === Automation Overhaul: Technologies ===
+# Добавляет 3 инженерные технологии категории Industry для повышения эффективности автоматизации
+#
+# Цепочка:
+#   [Tier 2] tech_ao_workforce_efficiency_1  (+10%) <- Assembly Patterns
+#   [Tier 4] tech_ao_workforce_efficiency_2  (+15%) <- Construction Templates + tech_ao_workforce_efficiency_1
+#   [Tier 5] tech_ao_workforce_efficiency_rep (+10%, повторяемая, макс. 5) <- tech_ao_workforce_efficiency_2
+#
+# Известный модификатор: bonus_automated_workforce_mult
+# TODO: Если будет найден модификатор снижения стоимости автоматизации — добавить отдельные техи
+# TODO: для пунктов 2, 4, 6 из исходного списка
+
+# ─────────────────────────────────────────────────────────────────────────────
+# [1] Tier 2 — Повышение эффективности автоматизации I
+# Требования: Assembly Patterns (tech_assembly_patterns)
+# Эффект: +10% Эффективность автоматизированных рабочих мест
+# ─────────────────────────────────────────────────────────────────────────────
+tech_ao_workforce_efficiency_1 = {
+	cost = 4000
+	area = engineering
+	tier = 2
+	category = { industry }
+	prerequisites = { "tech_assembly_pattern" }
+	weight = 75
+
+	modifier = {
+		bonus_automated_workforce_mult = 0.10
+	}
+
+	weight_modifier = {
+		modifier = {
+			factor = 1.5
+			research_leader = {
+				area = engineering
+				has_trait = "leader_trait_expertise_industry"
+			}
+		}
+	}
+
+	ai_weight = {
+		factor = 5
+		modifier = {
+			factor = 2
+			has_technology = tech_assembly_pattern
+		}
+	}
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# [3] Tier 4 — Повышение эффективности автоматизации II
+# Требования: Construction Templates + Повышение эффективности I
+# Эффект: +15% Эффективность автоматизированных рабочих мест
+# ─────────────────────────────────────────────────────────────────────────────
+tech_ao_workforce_efficiency_2 = {
+	cost = 12000
+	area = engineering
+	tier = 4
+	category = { industry }
+	prerequisites = { "tech_construction_templates" "tech_ao_workforce_efficiency_1" }
+	weight = 30
+
+	modifier = {
+		bonus_automated_workforce_mult = 0.15
+	}
+
+	weight_modifier = {
+		modifier = {
+			factor = 1.5
+			research_leader = {
+				area = engineering
+				has_trait = "leader_trait_expertise_industry"
+			}
+		}
+	}
+
+	ai_weight = {
+		factor = 5
+		modifier = {
+			factor = 2
+			has_technology = tech_construction_templates
+		}
+	}
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# [5] Tier 5 — Протокол оптимизации автоматизации (Повторяемая, макс. 5 раз)
+# Требования: Повышение эффективности II
+# Эффект: +10% Эффективность автоматизированных рабочих мест за уровень
+# Базовая стоимость первого изучения: 40000 (аналог Assembly Algorithms 50000)
+# ─────────────────────────────────────────────────────────────────────────────
+tech_ao_workforce_efficiency_rep = {
+	cost = 40000
+	area = engineering
+	tier = 5
+	category = { industry }
+	prerequisites = { "tech_ao_workforce_efficiency_2" }
+	weight = 12.5
+
+	levels = 5
+	cost_per_level = 5000
+
+	modifier = {
+		bonus_automated_workforce_mult = 0.10
+	}
+
+	weight_modifier = {
+		modifier = {
+			factor = 1.5
+			research_leader = {
+				area = engineering
+				has_trait = "leader_trait_expertise_industry"
+			}
+		}
+	}
+
+	ai_weight = {
+		factor = 3
+		modifier = {
+			factor = 1.5
+			num_owned_planets > 5
+		}
+	}
+}

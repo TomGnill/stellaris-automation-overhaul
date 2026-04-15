@@ -1,0 +1,21 @@
+# === Automation Overhaul: On Actions ===
+# Выдаёт стартовые технологии империям с гражданской политикой "Максимальная оптимизация"
+#
+# Срабатывает один раз при старте новой игры.
+# give_technology немедленно исследует технологию (message = no — без всплывающего окна).
+#
+# Выдаваемые технологии:
+#   tech_engineering_1     = Nanomechanics (Tier 1)
+#   tech_assembly_pattern  = Assembly Pattern (Tier 2)
+
+on_game_start = {
+	effect = {
+		every_playable_country = {
+			limit = {
+				has_civic = civic_maximum_optimization
+			}
+			give_technology = { tech = tech_engineering_1 message = no }
+				give_technology = { tech = tech_assembly_pattern message = no }
+		}
+	}
+}
